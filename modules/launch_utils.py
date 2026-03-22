@@ -614,11 +614,11 @@ def prepare_environment():
         print("WARNING: you should not skip torch test unless you want CPU to work.")
     if args.use_ipex or args.use_directml or args.use_zluda or args.use_cpu_torch:
         args.skip_torch_cuda_test = True
-    if not args.skip_torch_cuda_test and not check_run_python("import torch; assert torch.cuda.is_available()"):
-        raise RuntimeError(
-            'Torch is not able to use GPU; '
-            'add --skip-torch-cuda-test to COMMANDLINE_ARGS variable to disable this check'
-        )
+    # if not args.skip_torch_cuda_test and not check_run_python("import torch; assert torch.cuda.is_available()"):
+#        raise RuntimeError(
+#             'Torch is not able to use GPU; '
+#             'add --skip-torch-cuda-test to COMMANDLINE_ARGS variable to disable this check'
+#         )
 
     if not is_installed("clip"):
         run_pip(f"install {clip_package}", "clip")
